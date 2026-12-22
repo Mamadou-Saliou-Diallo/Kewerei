@@ -1,0 +1,1048 @@
+
+/* =========================================================
+   PAGE RAPPORTS - KÉWÉRÉ
+   Design général
+========================================================= */
+
+.rapports-page {
+    width: 100%;
+    min-width: 0;
+    padding-bottom: 25px;
+    color: #26352c;
+    box-sizing: border-box;
+}
+
+.rapports-page *,
+.rapports-page *::before,
+.rapports-page *::after {
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   EN-TÊTE
+========================================================= */
+
+.rapports-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.rapports-heading h2 {
+    margin: 0 0 8px;
+    color: #173e2e;
+    font-size: 25px;
+    font-weight: 750;
+}
+
+.rapports-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* =========================================================
+   EN-TÊTE POUR IMPRESSION
+========================================================= */
+
+.rapports-print-header {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 20px 0;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #173e2e;
+}
+
+.rapports-print-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.rapports-print-logo {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    background: #173e2e;
+    border-radius: 12px;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.rapports-print-brand-text h1 {
+    margin: 0;
+    color: #173e2e;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.rapports-print-brand-text p {
+    margin: 4px 0 0;
+    color: #64748b;
+    font-size: 11px;
+}
+
+.rapports-print-separator {
+    width: 1px;
+    align-self: stretch;
+    background: #dce5de;
+}
+
+.rapports-print-document {
+    text-align: right;
+}
+
+.rapports-print-document h2 {
+    margin: 0 0 5px;
+    color: #173e2e;
+    font-size: 17px;
+}
+
+.rapports-print-document p {
+    margin: 0;
+    color: #64748b;
+    font-size: 12px;
+}
+
+/* =========================================================
+   CARTE D'INTRODUCTION
+========================================================= */
+
+.rapports-intro-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 24px;
+    margin-bottom: 20px;
+    background: #ffffff;
+    border: 1px solid #e8eee9;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px rgba(18, 60, 46, 0.045);
+}
+
+.rapports-intro-icon {
+    width: 58px;
+    height: 58px;
+    flex: 0 0 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #216343;
+    background: #eaf5ee;
+    border-radius: 15px;
+}
+
+.rapports-intro-text {
+    min-width: 0;
+}
+
+.rapports-eyebrow {
+    display: block;
+    margin-bottom: 7px;
+    color: #b58a32;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.rapports-intro-text h2,
+.rapports-intro-text h3 {
+    margin: 0 0 7px;
+    color: #173e2e;
+    font-size: 20px;
+    font-weight: 750;
+}
+
+.rapports-intro-text p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   FILTRES
+========================================================= */
+
+.rapports-filters-card {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 20px;
+    margin-bottom: 22px;
+    background: #ffffff;
+    border: 1px solid #e8eee9;
+    border-radius: 14px;
+    box-shadow: 0 3px 10px rgba(18, 60, 46, 0.035);
+}
+
+.rapports-filters-heading {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #2f6b4f;
+}
+
+.rapports-filters-heading h3 {
+    margin: 0 0 5px;
+    color: #173e2e;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.rapports-filters-heading p {
+    margin: 0;
+    color: #829087;
+    font-size: 12px;
+}
+
+.rapports-filters-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+    align-items: end;
+    gap: 16px;
+}
+
+.rapports-filter,
+.rapports-field {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1 1 220px;
+}
+
+.rapports-filter label,
+.rapports-field label {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.rapports-filter select,
+.rapports-field select {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 13px;
+    color: #26352c;
+    background: #ffffff;
+    border: 1px solid #dce5de;
+    border-radius: 9px;
+    outline: none;
+    font-size: 13px;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.rapports-filter select:focus,
+.rapports-field select:focus {
+    border-color: #2f6b4f;
+    box-shadow: 0 0 0 3px rgba(47, 107, 79, 0.10);
+}
+
+.rapports-export {
+    display: flex;
+    align-items: flex-end;
+}
+
+.rapports-export-button {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 0 18px;
+    color: #ffffff;
+    background: #173e2e;
+    border: 1px solid #173e2e;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.rapports-export-button:hover {
+    background: #24543e;
+    transform: translateY(-2px);
+}
+
+/* =========================================================
+   CARTES STATISTIQUES
+========================================================= */
+
+.rapports-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 22px;
+}
+
+.rapports-stat-card {
+    min-width: 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #e8eee9;
+    border-radius: 14px;
+    box-shadow: 0 3px 10px rgba(18, 60, 46, 0.035);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.rapports-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(18, 60, 46, 0.075);
+}
+
+.rapports-stat-icon {
+    width: 45px;
+    height: 45px;
+    flex: 0 0 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+}
+
+.rapports-stat-green {
+    color: #216343;
+    background: #eaf5ee;
+}
+
+.rapports-stat-blue {
+    color: #2563a6;
+    background: #eaf2fc;
+}
+
+.rapports-stat-gold {
+    color: #9a711d;
+    background: #fbf3df;
+}
+
+.rapports-stat-orange {
+    color: #b65b20;
+    background: #fff0e5;
+}
+
+.rapports-stat-content {
+    min-width: 0;
+}
+
+.rapports-stat-content span {
+    display: block;
+    margin-bottom: 8px;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.rapports-stat-content h3 {
+    margin: 0 0 6px;
+    color: #173e2e;
+    font-size: 23px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.rapports-stat-content p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* Compatibilité avec les anciennes classes */
+
+.rapport-stat-card {
+    min-width: 0;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #e8eee9;
+    border-radius: 12px;
+}
+
+.rapport-stat-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    border-radius: 11px;
+}
+
+.rapport-stat-icon.green {
+    color: #216343;
+    background: #eaf5ee;
+}
+
+.rapport-stat-icon.gold {
+    color: #9a711d;
+    background: #fbf3df;
+}
+
+.rapport-stat-icon.blue {
+    color: #2563a6;
+    background: #eaf2fc;
+}
+
+.rapport-stat-icon.orange {
+    color: #b65b20;
+    background: #fff0e5;
+}
+
+/* =========================================================
+   CONTENU DES RAPPORTS
+========================================================= */
+
+.rapports-content-card {
+    width: 100%;
+    min-width: 0;
+    padding: 23px;
+    margin-bottom: 20px;
+    background: #ffffff;
+    border: 1px solid #e8eee9;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px rgba(18, 60, 46, 0.04);
+}
+
+.rapports-content-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding-bottom: 18px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #edf1ee;
+}
+
+.rapports-content-heading h3 {
+    margin: 0 0 7px;
+    color: #173e2e;
+    font-size: 18px;
+    font-weight: 750;
+}
+
+.rapports-content-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.rapports-year-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 65px;
+    padding: 8px 13px;
+    color: #216343;
+    background: #eaf5ee;
+    border: 1px solid #d9eadf;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+/* =========================================================
+   NOUVEAU RAPPORT DES COTISATIONS
+========================================================= */
+
+.cotisations-report {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.cotisations-report .rapports-content-heading {
+    margin-bottom: 0;
+}
+
+.cotisations-status-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.cotisations-status-card {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 21px;
+    background: #ffffff;
+    border: 1px solid #e8eee9;
+    border-radius: 14px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.cotisations-status-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(18, 60, 46, 0.07);
+}
+
+.cotisations-status-icon {
+    width: 49px;
+    height: 49px;
+    flex: 0 0 49px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+}
+
+.cotisations-status-card span {
+    display: block;
+    color: #64736a;
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1.5;
+}
+
+.cotisations-status-card h3 {
+    margin: 7px 0 4px;
+    color: #263b2e;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.cotisations-status-card p {
+    margin: 0;
+    color: #89958d;
+    font-size: 11px;
+}
+
+.status-paid .cotisations-status-icon {
+    color: #23834a;
+    background: #e8f5ec;
+}
+
+.status-partial .cotisations-status-icon {
+    color: #bd8421;
+    background: #fff4dc;
+}
+
+.status-unpaid .cotisations-status-icon {
+    color: #c84d45;
+    background: #fdebea;
+}
+
+.cotisations-list-section {
+    width: 100%;
+    min-width: 0;
+}
+
+.cotisations-list-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.cotisations-list-heading h3 {
+    margin: 0 0 6px;
+    color: #263b2e;
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.cotisations-list-heading p {
+    margin: 0;
+    color: #829087;
+    font-size: 12px;
+}
+
+.cotisations-table {
+    width: 100%;
+    min-width: 950px;
+}
+
+.cotisation-paid-amount {
+    color: #23834a;
+    font-weight: 750;
+}
+
+/* =========================================================
+   RÉPARTITION PAR PAYS ET MODE DE PAIEMENT
+========================================================= */
+
+.rapports-country-section {
+    margin: 22px 0;
+}
+
+.rapports-country-section > h3 {
+    margin: 0 0 16px;
+    color: #263b2e;
+    font-size: 15px;
+    font-weight: 750;
+}
+
+.rapports-country-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.rapports-country-item {
+    min-width: 0;
+    padding: 16px;
+    background: #f8faf8;
+    border: 1px solid #edf1ee;
+    border-radius: 11px;
+}
+
+.rapports-country-item > span {
+    display: block;
+    margin-bottom: 8px;
+    color: #64736a;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.rapports-country-item > strong {
+    display: block;
+    margin-bottom: 11px;
+    color: #173e2e;
+    font-size: 16px;
+    font-weight: 750;
+}
+
+.rapports-country-progress {
+    width: 100%;
+    height: 7px;
+    overflow: hidden;
+    margin-bottom: 8px;
+    background: #e5ece7;
+    border-radius: 20px;
+}
+
+.rapports-country-progress > div {
+    height: 100%;
+    min-width: 0;
+    background: #2f8056;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+.rapports-country-item small {
+    color: #89958d;
+    font-size: 11px;
+}
+
+/* =========================================================
+   TABLEAUX
+========================================================= */
+
+.rapports-table-section {
+    width: 100%;
+    min-width: 0;
+    margin-top: 22px;
+}
+
+.rapports-table-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.rapports-table-heading h3 {
+    margin: 0;
+    color: #263b2e;
+    font-size: 16px;
+    font-weight: 750;
+}
+
+.rapports-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e8eee9;
+    border-radius: 11px;
+}
+
+.rapports-members-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    background: #ffffff;
+}
+
+.rapports-members-table thead {
+    background: #f2f7f3;
+}
+
+.rapports-members-table th {
+    padding: 15px 13px;
+    color: #315b43;
+    font-size: 11px;
+    font-weight: 750;
+    text-align: left;
+    white-space: nowrap;
+    border-bottom: 1px solid #e3ebe5;
+}
+
+.rapports-members-table td {
+    padding: 14px 13px;
+    color: #526158;
+    font-size: 12px;
+    border-bottom: 1px solid #edf1ee;
+    white-space: nowrap;
+}
+
+.rapports-members-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.rapports-members-table tbody tr {
+    transition: background 0.2s;
+}
+
+.rapports-members-table tbody tr:hover {
+    background: #f8fbf8;
+}
+
+.rapport-member-name {
+    color: #263b2e !important;
+    font-weight: 700;
+}
+
+/* =========================================================
+   BADGES DE STATUT
+========================================================= */
+
+.rapport-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.rapport-status-active {
+    color: #23834a;
+    background: #e8f5ec;
+}
+
+.rapport-status-other {
+    color: #a16d1c;
+    background: #fff4dc;
+}
+
+/* =========================================================
+   CHARGEMENT ET ERREURS
+========================================================= */
+
+.rapports-message {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 150px;
+    padding: 25px;
+    color: #64748b;
+    font-size: 13px;
+    text-align: center;
+}
+
+.rapports-error {
+    color: #b42318;
+    background: #fff5f4;
+    border: 1px solid #f5d0cc;
+    border-radius: 10px;
+}
+
+/* =========================================================
+   ÉTAT VIDE
+========================================================= */
+
+.rapports-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 230px;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+.rapports-empty-icon {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    color: #2f6b4f;
+    background: #edf5ef;
+    border-radius: 17px;
+}
+
+.rapports-empty-state h3,
+.rapports-empty-state h4 {
+    margin: 0 0 9px;
+    color: #173e2e;
+    font-size: 16px;
+    font-weight: 750;
+}
+
+.rapports-empty-state p {
+    max-width: 520px;
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   RESPONSIVE - TABLETTES
+========================================================= */
+
+@media (max-width: 1100px) {
+    .rapports-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cotisations-status-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =========================================================
+   RESPONSIVE - MOBILES
+========================================================= */
+
+@media (max-width: 768px) {
+    .rapports-heading {
+        align-items: flex-start;
+    }
+
+    .rapports-heading h2 {
+        font-size: 22px;
+    }
+
+    .rapports-intro-card {
+        align-items: flex-start;
+        padding: 18px;
+    }
+
+    .rapports-intro-icon {
+        width: 48px;
+        height: 48px;
+        flex-basis: 48px;
+    }
+
+    .rapports-intro-text h2,
+    .rapports-intro-text h3 {
+        font-size: 17px;
+    }
+
+    .rapports-filters-card {
+        padding: 16px;
+    }
+
+    .rapports-filters-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .rapports-filter,
+    .rapports-field {
+        flex-basis: 100%;
+        width: 100%;
+    }
+
+    .rapports-export-button {
+        width: 100%;
+    }
+
+    .rapports-stats-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .rapports-stat-card {
+        padding: 17px;
+    }
+
+    .rapports-content-card {
+        padding: 17px;
+    }
+
+    .rapports-content-heading h3 {
+        font-size: 16px;
+    }
+
+    .cotisations-status-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .cotisations-status-card {
+        padding: 17px;
+    }
+
+    .cotisations-status-card h3 {
+        font-size: 24px;
+    }
+
+    .rapports-country-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .rapports-empty-state {
+        min-height: 210px;
+        padding: 25px 12px;
+    }
+}
+
+/* =========================================================
+   PETITS ÉCRANS
+========================================================= */
+
+@media (max-width: 420px) {
+    .rapports-intro-card {
+        gap: 12px;
+        padding: 15px;
+    }
+
+    .rapports-intro-text p {
+        font-size: 12px;
+    }
+
+    .rapports-content-card {
+        padding: 14px;
+    }
+
+    .rapports-content-heading {
+        gap: 10px;
+    }
+
+    .rapports-year-badge {
+        padding: 6px 10px;
+        font-size: 11px;
+    }
+
+    .cotisations-status-card {
+        gap: 12px;
+    }
+
+    .cotisations-status-icon {
+        width: 43px;
+        height: 43px;
+        flex-basis: 43px;
+    }
+}
+
+/* =========================================================
+   IMPRESSION / EXPORT PDF
+========================================================= */
+
+@media print {
+    @page {
+        size: A4 landscape;
+        margin: 12mm;
+    }
+
+    body {
+        background: #ffffff !important;
+        color: #111827 !important;
+    }
+
+    .sidebar,
+    .rapports-filters-card,
+    .topbar,
+    .rapports-heading {
+        display: none !important;
+    }
+
+    .main-content {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .rapports-page {
+        width: 100% !important;
+        padding: 0 !important;
+        color: #111827 !important;
+    }
+
+    .rapports-print-header {
+        display: flex !important;
+    }
+
+    .rapports-intro-card {
+        padding: 15px !important;
+        margin-bottom: 15px !important;
+        box-shadow: none !important;
+    }
+
+    .rapports-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+
+    .rapports-stat-card,
+    .rapport-stat-card,
+    .cotisations-status-card,
+    .rapports-content-card {
+        box-shadow: none !important;
+        break-inside: avoid;
+    }
+
+    .cotisations-status-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+
+    .rapports-content-card {
+        padding: 15px !important;
+    }
+
+    .rapports-table-wrapper {
+        overflow: visible !important;
+        border: 1px solid #dce5de !important;
+    }
+
+    .rapports-members-table,
+    .cotisations-table {
+        width: 100% !important;
+        min-width: 0 !important;
+        font-size: 9px !important;
+    }
+
+    .rapports-members-table th,
+    .rapports-members-table td {
+        padding: 8px 6px !important;
+        color: #111827 !important;
+        font-size: 9px !important;
+    }
+
+    .rapports-country-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .rapports-empty-state {
+        min-height: 150px !important;
+    }
+
+    .rapports-page section {
+        break-inside: avoid;
+    }
+}

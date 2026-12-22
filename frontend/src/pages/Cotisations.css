@@ -1,0 +1,518 @@
+/* =========================================================
+   PAGE COTISATIONS - KÉWÉRÉ
+   Conteneur principal unique avec défilement interne.
+   ========================================================= */
+
+.cotisations-page {
+    width: 100%;
+    height: calc(100vh - 36px);
+    min-height: 0;
+    padding: 18px;
+    box-sizing: border-box;
+    overflow: hidden;
+    color: #26352c;
+}
+
+.cotisations-main-block {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: 26px;
+    box-sizing: border-box;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: #ffffff;
+    border: 1px solid #e5ece6;
+    border-radius: 16px;
+    box-shadow: 0 5px 22px rgba(24, 55, 38, 0.06);
+    scrollbar-width: thin;
+    scrollbar-color: #b9c9bd transparent;
+}
+
+.cotisations-main-block::-webkit-scrollbar { width: 7px; }
+.cotisations-main-block::-webkit-scrollbar-track { background: transparent; }
+.cotisations-main-block::-webkit-scrollbar-thumb {
+    background: #c5d2c8;
+    border-radius: 10px;
+}
+
+.cotisations-heading,
+.cotisations-table-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.cotisations-heading { margin-bottom: 24px; }
+.cotisations-heading h2 {
+    margin: 0 0 6px;
+    color: #173e2e;
+    font-size: 25px;
+    font-weight: 750;
+    letter-spacing: -0.4px;
+}
+.cotisations-heading p,
+.cotisations-export-section p {
+    margin: 0;
+    color: #748178;
+    font-size: 13px;
+}
+
+.cotisations-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.cotisations-actions button,
+.cotisations-export-actions button,
+.cotisation-form-actions button {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 15px;
+    border: 1px solid #dce6de;
+    border-radius: 9px;
+    background: #fff;
+    color: #294637;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+.cotisations-actions button:hover,
+.cotisations-export-actions button:hover {
+    background: #f1f6f2;
+    border-color: #b8cbbd;
+}
+.cotisations-actions button:last-child,
+.cotisation-form-actions button[type="submit"] {
+    color: #fff;
+    background: #174431;
+    border-color: #174431;
+}
+.cotisations-actions button:last-child:hover,
+.cotisation-form-actions button[type="submit"]:hover {
+    background: #20583e;
+}
+button:disabled { opacity: .55; cursor: not-allowed; }
+
+.cotisations-erreur {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 0 18px;
+    padding: 12px 15px;
+    border: 1px solid #f2caca;
+    border-radius: 9px;
+    background: #fff5f5;
+    color: #a33333;
+    font-size: 13px;
+}
+.cotisations-erreur button {
+    display: inline-flex;
+    padding: 3px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.cotisations-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+.cotisation-stat-card {
+    min-width: 0;
+    padding: 19px 20px;
+    border: 1px solid #e6ede7;
+    border-radius: 12px;
+    background: #fbfdfb;
+}
+.cotisation-stat-card span {
+    display: block;
+    margin-bottom: 9px;
+    color: #718077;
+    font-size: 12px;
+    font-weight: 600;
+}
+.cotisation-stat-card h3 {
+    margin: 0;
+    color: #173e2e;
+    font-size: 21px;
+    font-weight: 750;
+    overflow-wrap: anywhere;
+}
+.cotisation-stat-card:nth-child(2) h3 { color: #26764c; }
+.cotisation-stat-card:nth-child(3) h3 { color: #bd8730; }
+
+.cotisation-form-section,
+.cotisations-export-section,
+.cotisations-table-section {
+    margin-top: 20px;
+    padding: 21px;
+    border: 1px solid #e7eee8;
+    border-radius: 12px;
+    background: #fff;
+}
+.cotisation-form-section h3,
+.cotisations-export-section h3,
+.cotisations-table-heading h3 {
+    margin: 0;
+    color: #173e2e;
+    font-size: 16px;
+    font-weight: 750;
+}
+.cotisation-form-section > h3 { margin-bottom: 17px; }
+.cotisation-info-paiement {
+    margin: 0 0 16px;
+    padding: 11px 13px;
+    border-radius: 8px;
+    background: #fff8e9;
+    color: #87621e;
+    font-size: 12px;
+}
+.cotisation-form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+.cotisation-form-grid > div { min-width: 0; }
+.cotisation-form-grid label {
+    display: block;
+    margin-bottom: 7px;
+    color: #43554a;
+    font-size: 12px;
+    font-weight: 650;
+}
+.cotisation-form-grid input,
+.cotisation-form-grid select {
+    width: 100%;
+    height: 42px;
+    padding: 0 11px;
+    box-sizing: border-box;
+    border: 1px solid #dce5de;
+    border-radius: 8px;
+    outline: none;
+    background: #fff;
+    color: #26352c;
+    font: inherit;
+    font-size: 13px;
+}
+.cotisation-form-grid input:focus,
+.cotisation-form-grid select:focus {
+    border-color: #4c8965;
+    box-shadow: 0 0 0 3px rgba(76, 137, 101, .11);
+}
+.cotisation-form-grid input:disabled,
+.cotisation-form-grid select:disabled {
+    background: #f2f5f2;
+    color: #849087;
+    cursor: not-allowed;
+}
+.cotisation-calcul {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    padding: 10px 13px;
+    border-radius: 8px;
+    background: #f5f8f5;
+}
+.cotisation-calcul > span:first-child {
+    color: #718077;
+    font-size: 11px;
+}
+.cotisation-calcul strong {
+    color: #173e2e;
+    font-size: 17px;
+}
+.cotisation-statut {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.cotisation-statut.paye { background: #e8f5ec; color: #267347; }
+.cotisation-statut.partiel { background: #fff4df; color: #9a6a18; }
+.cotisation-statut.non_paye { background: #fff0ef; color: #b3433b; }
+.cotisation-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 19px;
+}
+
+.cotisations-export-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+.cotisations-export-section > div:first-child { flex: 0 0 auto; }
+.cotisations-export-section p { margin-top: 5px; }
+.cotisations-export-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.cotisations-export-actions button {
+    min-height: 37px;
+    padding: 0 11px;
+    font-size: 11px;
+}
+
+.cotisations-table-section { padding: 0; overflow: hidden; }
+.cotisations-table-heading {
+    padding: 19px 20px;
+    border-bottom: 1px solid #edf1ed;
+}
+.cotisations-search {
+    width: min(280px, 100%);
+    height: 39px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0 11px;
+    border: 1px solid #dfe7e1;
+    border-radius: 8px;
+    color: #819087;
+    background: #fff;
+}
+.cotisations-search input {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #26352c;
+    font-size: 12px;
+}
+.cotisations-table-container { width: 100%; overflow-x: auto; }
+.cotisations-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+.cotisations-table thead { background: #f6f9f6; }
+.cotisations-table th {
+    padding: 13px 14px;
+    color: #637268;
+    font-size: 10px;
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: .35px;
+}
+.cotisations-table td {
+    padding: 14px;
+    border-top: 1px solid #edf1ed;
+    color: #405047;
+    font-size: 12px;
+}
+.cotisations-table tbody tr:hover { background: #fbfdfb; }
+.cotisations-table tbody tr td[colspan] {
+    padding: 30px 14px;
+    color: #87938a;
+    text-align: center;
+}
+.cotisation-actions-table { display: flex; align-items: center; gap: 7px; }
+.cotisation-actions-table button {
+    width: 31px;
+    height: 31px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #dfe8e1;
+    border-radius: 7px;
+    background: #fff;
+    cursor: pointer;
+}
+.cotisation-btn-modifier { color: #286b47; }
+.cotisation-btn-modifier:hover { background: #edf7f0; }
+.cotisation-btn-supprimer { color: #b4433b; }
+.cotisation-btn-supprimer:hover { background: #fff0ef; }
+.cotisation-btn-supprimer:disabled { opacity: .35; cursor: not-allowed; }
+
+@media (max-width: 1100px) {
+    .cotisations-export-section { align-items: flex-start; flex-direction: column; }
+    .cotisations-export-actions { justify-content: flex-start; }
+    .cotisation-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 700px) {
+    .cotisations-page {
+        height: calc(100vh - 20px);
+        padding: 10px;
+    }
+    .cotisations-main-block { padding: 17px; border-radius: 12px; }
+    .cotisations-heading,
+    .cotisations-table-heading { align-items: flex-start; flex-direction: column; }
+    .cotisations-heading h2 { font-size: 21px; }
+    .cotisations-actions { width: 100%; }
+    .cotisations-actions button { flex: 1; }
+    .cotisations-stats { grid-template-columns: 1fr; gap: 10px; }
+    .cotisation-stat-card { padding: 15px; }
+    .cotisation-stat-card h3 { font-size: 19px; }
+    .cotisation-form-section,
+    .cotisations-export-section { padding: 16px; }
+    .cotisation-form-grid { grid-template-columns: 1fr; }
+    .cotisations-search { width: 100%; box-sizing: border-box; }
+    .cotisations-export-actions { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+    .cotisations-export-actions button { width: 100%; }
+}
+
+
+/* FENETRE DE CONFIRMATION AVANT VALIDATION */
+.cotisation-confirmation-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(12, 28, 19, 0.58);
+    backdrop-filter: blur(3px);
+}
+
+.cotisation-confirmation-dialog {
+    width: min(100%, 510px);
+    max-height: min(90vh, 760px);
+    overflow-y: auto;
+    padding: 28px;
+    border: 1px solid #e5ece6;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.22);
+    animation: cotisation-confirmation-apparition .18s ease-out;
+}
+
+@keyframes cotisation-confirmation-apparition {
+    from { opacity: 0; transform: translateY(8px) scale(.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.cotisation-confirmation-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    border-radius: 13px;
+    color: #1d6542;
+    background: #edf6ef;
+}
+
+.cotisation-confirmation-dialog h3 {
+    margin: 0 0 8px;
+    color: #173e2e;
+    font-size: 21px;
+    font-weight: 750;
+}
+
+.cotisation-confirmation-intro {
+    margin: 0 0 20px;
+    color: #718077;
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.cotisation-confirmation-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 18px;
+    padding: 4px 15px;
+    border: 1px solid #e8eee9;
+    border-radius: 11px;
+    background: #fbfdfb;
+}
+
+.cotisation-confirmation-details > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 12px 0;
+    border-bottom: 1px solid #edf1ed;
+    min-width: 0;
+}
+
+.cotisation-confirmation-details > div:nth-last-child(-n+2) { border-bottom: 0; }
+.cotisation-confirmation-details span {
+    color: #7b887f;
+    font-size: 11px;
+}
+.cotisation-confirmation-details strong {
+    color: #294637;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+.cotisation-confirmation-details .cotisation-confirmation-total strong {
+    color: #bd8730;
+}
+
+.cotisation-confirmation-note {
+    margin: 14px 0 0;
+    padding: 11px 13px;
+    border: 1px solid #eadcb9;
+    border-radius: 8px;
+    background: #fffaf0;
+    color: #806326;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.cotisation-confirmation-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 22px;
+}
+
+.cotisation-confirmation-actions button {
+    min-height: 41px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 14px;
+    border: 1px solid #dce6de;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.cotisation-confirmation-cancel {
+    color: #294637;
+    background: #fff;
+}
+.cotisation-confirmation-submit {
+    color: #fff;
+    background: #174431;
+    border-color: #174431 !important;
+}
+.cotisation-confirmation-submit:hover { background: #20583e; }
+.cotisation-confirmation-actions button:disabled { opacity: .55; cursor: not-allowed; }
+
+@media (max-width: 520px) {
+    .cotisation-confirmation-dialog { padding: 21px; }
+    .cotisation-confirmation-details { grid-template-columns: 1fr; }
+    .cotisation-confirmation-details > div:nth-last-child(2) { border-bottom: 1px solid #edf1ed; }
+    .cotisation-confirmation-actions { flex-direction: column-reverse; }
+    .cotisation-confirmation-actions button { width: 100%; }
+}

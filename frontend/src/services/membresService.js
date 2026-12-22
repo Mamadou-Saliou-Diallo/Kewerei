@@ -1,0 +1,61 @@
+
+const API_URL = 'http://localhost:5000/api/membres';
+
+// Récupérer tous les membres
+export async function getMembres() {
+    const response = await fetch(API_URL);
+
+    if (!response.ok) {
+        throw new Error('Impossible de récupérer les membres.');
+    }
+
+    return await response.json();
+}
+
+// Ajouter un membre
+export async function ajouterMembre(membre) {
+    const response = await fetch(API_URL, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            nom_complet: membre.nom_complet,
+            telephone: membre.telephone,
+            adresse: membre.adresse,
+            pays_id: membre.pays_id || null
+        })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.message || 'Impossible d’ajouter le membre.');
+    }
+
+    return data;
+}
+
+// Modifier un membre
+export async function modifierMembre(id, membre) {
+    const response = await fetch(`${API_URL}/${id}`, {
+        method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            nom_complet: membre.nom_complet,
+            telephone: membre.telephone,
+            adresse: membre.adresse,
+            pays_id: membre.pays_id || null
+        })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.message || 'Impossible de modifier le membre.');
+    }
+
+    return data;
+}
