@@ -161,7 +161,7 @@
 }
 
 /* =====================================================
-   BARRE LATERALE
+   BARRE LATERALE DESKTOP
 ===================================================== */
 
 .sidebar {
@@ -173,6 +173,12 @@
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
+  position: relative;
+  z-index: 100;
+}
+
+.sidebar-header {
+  display: block;
 }
 
 .brand {
@@ -207,6 +213,16 @@
   color: #c8d7cf;
 }
 
+.menu-toggle {
+  display: none;
+}
+
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
 .menu-label {
   color: #9eb9aa;
   font-size: 11px;
@@ -231,6 +247,7 @@
   font-size: 14px;
   text-decoration: none;
   cursor: pointer;
+  transition: background 0.2s, color 0.2s;
 }
 
 .sidebar nav a.active {
@@ -243,6 +260,22 @@
 .sidebar-bottom > a:hover {
   background: #24513f;
 }
+
+.nav-icon {
+  width: 22px;
+  min-width: 22px;
+  text-align: center;
+  font-size: 18px;
+  color: #e1bd6c;
+}
+
+.sidebar nav a.active .nav-icon {
+  color: #123c2e;
+}
+
+/* =====================================================
+   PROFIL ET DECONNEXION
+===================================================== */
 
 .sidebar-bottom {
   margin-top: auto;
@@ -289,11 +322,19 @@
   font-weight: 600;
   cursor: pointer;
   transition: 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
 
 .logout-button:hover {
   background: #24513f;
   border-color: #d9aa48;
+}
+
+.logout-icon {
+  font-size: 18px;
 }
 
 /* =====================================================
@@ -508,7 +549,12 @@ footer {
   }
 }
 
+/* =====================================================
+   NAVBAR MOBILE
+===================================================== */
+
 @media (max-width: 750px) {
+
   .app-container {
     flex-direction: column;
   }
@@ -516,29 +562,157 @@ footer {
   .sidebar {
     width: 100%;
     min-height: auto;
-    padding: 20px 15px;
+    height: auto;
+    padding: 14px 18px;
+    border-bottom: 3px solid #d9aa48;
+    box-shadow: 0 4px 18px rgba(18, 60, 46, 0.12);
+  }
+
+  /* En-tête compact */
+  .sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
   }
 
   .brand {
-    margin-bottom: 25px;
+    margin-bottom: 0;
+    gap: 11px;
+  }
+
+  .brand-icon {
+    width: 42px;
+    height: 42px;
+    font-size: 23px;
+    border-radius: 10px;
+  }
+
+  .brand h2 {
+    font-size: 18px;
+  }
+
+  .brand span {
+    font-size: 10px;
+  }
+
+  /* Bouton hamburger */
+  .menu-toggle {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+    border: 1px solid rgba(217, 170, 72, 0.45);
+    border-radius: 10px;
+    background: #1b4a37;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .menu-toggle:hover {
+    background: #24513f;
+    border-color: #d9aa48;
+  }
+
+  .menu-toggle span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    border-radius: 2px;
+    background: #e4bd69;
+    transition: transform 0.25s, opacity 0.2s;
+  }
+
+  /* Animation hamburger vers croix */
+  .sidebar.menu-ouvert .menu-toggle span:first-child {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .sidebar.menu-ouvert .menu-toggle span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .sidebar.menu-ouvert .menu-toggle span:last-child {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* Menu fermé */
+  .sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      max-height 0.35s ease,
+      opacity 0.25s ease,
+      visibility 0.25s ease;
+  }
+
+  /* Menu ouvert */
+  .sidebar-menu.mobile-open {
+    max-height: 700px;
+    opacity: 1;
+    visibility: visible;
+    padding-top: 22px;
+  }
+
+  .menu-label {
+    margin: 0 0 12px 5px;
+    font-size: 10px;
+    letter-spacing: 1px;
   }
 
   .sidebar nav {
-    flex-direction: row;
-    flex-wrap: wrap;
+    flex-direction: column;
+    gap: 6px;
   }
 
   .sidebar nav a {
-    padding: 10px;
-    font-size: 12px;
+    padding: 12px 14px;
+    font-size: 13px;
+    border-radius: 9px;
+  }
+
+  .nav-icon {
+    font-size: 18px;
   }
 
   .sidebar-bottom {
-    margin-top: 20px;
+    margin-top: 12px;
+  }
+
+  .admin-profile {
+    margin-top: 12px;
+    padding: 15px 5px 0;
+  }
+
+  .logout-button {
+    margin-top: 12px;
+    padding: 11px;
   }
 
   .main-content {
-    padding: 20px 15px;
+    padding: 22px 15px;
+  }
+
+  .topbar {
+    margin-bottom: 22px;
+    gap: 12px;
+  }
+
+  .topbar h1 {
+    font-size: 22px;
+  }
+
+  .topbar p {
+    font-size: 12px;
+    margin-top: 5px;
   }
 
   .content-grid {
@@ -550,7 +724,12 @@ footer {
   }
 }
 
+/* =====================================================
+   PETITS SMARTPHONES
+===================================================== */
+
 @media (max-width: 450px) {
+
   .login-card {
     padding: 28px 22px;
   }
@@ -560,7 +739,13 @@ footer {
   }
 
   .topbar h1 {
-    font-size: 22px;
+    font-size: 20px;
+  }
+
+  .top-actions .avatar {
+    width: 34px;
+    height: 34px;
+    font-size: 11px;
   }
 
   .welcome {
@@ -569,5 +754,49 @@ footer {
 
   .welcome h2 {
     font-size: 19px;
+  }
+
+  .welcome p {
+    line-height: 1.6;
+  }
+
+  .stat-card {
+    padding: 18px;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+
+  .sidebar {
+    padding: 12px 14px;
+  }
+}
+
+/* =====================================================
+   TRES PETITS ECRANS
+===================================================== */
+
+@media (max-width: 360px) {
+
+  .brand h2 {
+    font-size: 16px;
+  }
+
+  .brand span {
+    font-size: 9px;
+  }
+
+  .menu-toggle {
+    width: 40px;
+    height: 40px;
+  }
+
+  .main-content {
+    padding: 18px 12px;
+  }
+
+  .welcome h2 {
+    font-size: 17px;
   }
 }

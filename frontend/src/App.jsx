@@ -22,6 +22,8 @@ function App() {
     });
 
     const [pageActive, setPageActive] = useState('dashboard');
+    const [menuMobileOuvert, setMenuMobileOuvert] = useState(false);
+
     const [email, setEmail] = useState('');
     const [motDePasse, setMotDePasse] = useState('');
     const [erreur, setErreur] = useState('');
@@ -44,12 +46,15 @@ function App() {
 
         if (pagesAdmin.includes(page) && !estAdmin) {
             setPageActive('dashboard');
+            setMenuMobileOuvert(false);
             return;
         }
 
         setPageActive(page);
+        setMenuMobileOuvert(false);
     };
 
+    // Connexion
     const gererConnexion = async (e) => {
         e.preventDefault();
 
@@ -66,6 +71,7 @@ function App() {
             setPageActive('dashboard');
             setEmail('');
             setMotDePasse('');
+            setMenuMobileOuvert(false);
         } catch (error) {
             setErreur(error.message || 'Identifiants incorrects.');
         } finally {
@@ -73,11 +79,13 @@ function App() {
         }
     };
 
+    // Déconnexion
     const gererDeconnexion = () => {
         deconnecterUtilisateur();
         setUtilisateur(null);
         setPageActive('dashboard');
         setErreur('');
+        setMenuMobileOuvert(false);
     };
 
     // ÉCRAN DE CONNEXION
@@ -172,114 +180,148 @@ function App() {
     return (
         <div className="app-container">
 
-            {/* BARRE LATERALE */}
-            <aside className="sidebar">
+            {/* BARRE LATERALE / NAVBAR MOBILE */}
+            <aside className={`sidebar ${menuMobileOuvert ? 'menu-ouvert' : ''}`}>
 
-                <div className="brand">
-                    <div className="brand-icon">K</div>
-                    <div>
-                        <h2>KÉWÉRÉ</h2>
-                        <span>Gestion des cotisations</span>
-                    </div>
-                </div>
+                {/* EN-TÊTE DE LA NAVBAR */}
+                <div className="sidebar-header">
 
-                <p className="menu-label">MENU PRINCIPAL</p>
-
-                <nav>
-                    <a
-                        href="#"
-                        className={pageActive === 'dashboard' ? 'active' : ''}
-                        onClick={(e) => {
-                            e.preventDefault();
-                            afficherPage('dashboard');
-                        }}
-                    >
-                        Tableau de bord
-                    </a>
-
-                    <a
-                        href="#"
-                        className={pageActive === 'membres' ? 'active' : ''}
-                        onClick={(e) => {
-                            e.preventDefault();
-                            afficherPage('membres');
-                        }}
-                    >
-                        Membres
-                    </a>
-
-                    <a
-                        href="#"
-                        className={pageActive === 'cotisations' ? 'active' : ''}
-                        onClick={(e) => {
-                            e.preventDefault();
-                            afficherPage('cotisations');
-                        }}
-                    >
-                        Cotisations
-                    </a>
-
-                    {estAdmin && (
-                        <a
-                            href="#"
-                            className={pageActive === 'pays' ? 'active' : ''}
-                            onClick={(e) => {
-                                e.preventDefault();
-                                afficherPage('pays');
-                            }}
-                        >
-                            Pays
-                        </a>
-                    )}
-
-                    <a
-                        href="#"
-                        className={pageActive === 'rapports' ? 'active' : ''}
-                        onClick={(e) => {
-                            e.preventDefault();
-                            afficherPage('rapports');
-                        }}
-                    >
-                        Rapports
-                    </a>
-
-                    {estAdmin && (
-                        <a
-                            href="#"
-                            className={
-                                pageActive === 'utilisateurs' ? 'active' : ''
-                            }
-                            onClick={(e) => {
-                                e.preventDefault();
-                                afficherPage('utilisateurs');
-                            }}
-                        >
-                            Gestion des utilisateurs
-                        </a>
-                    )}
-                </nav>
-
-                <div className="sidebar-bottom">
-
-                    <div className="admin-profile">
-                        <div className="avatar">{initiales}</div>
+                    <div className="brand">
+                        <div className="brand-icon">K</div>
                         <div>
-                            <strong>{utilisateur.nom_complet}</strong>
-                            <span>
-                                {estAdmin
-                                    ? 'Administrateur'
-                                    : 'Membre KÉWÉRÉ'}
-                            </span>
+                            <h2>KÉWÉRÉ</h2>
+                            <span>Gestion des cotisations</span>
                         </div>
                     </div>
 
+                    {/* BOUTON HAMBURGER MOBILE */}
                     <button
                         type="button"
-                        className="logout-button"
-                        onClick={gererDeconnexion}
+                        className="menu-toggle"
+                        onClick={() => setMenuMobileOuvert(!menuMobileOuvert)}
+                        aria-label={
+                            menuMobileOuvert
+                                ? 'Fermer le menu'
+                                : 'Ouvrir le menu'
+                        }
+                        aria-expanded={menuMobileOuvert}
                     >
-                        Déconnexion
+                        <span></span>
+                        <span></span>
+                        <span></span>
                     </button>
+
+                </div>
+
+                <div className={`sidebar-menu ${menuMobileOuvert ? 'mobile-open' : ''}`}>
+
+                    <p className="menu-label">MENU PRINCIPAL</p>
+
+                    <nav>
+                        <a
+                            href="#"
+                            className={pageActive === 'dashboard' ? 'active' : ''}
+                            onClick={(e) => {
+                                e.preventDefault();
+                                afficherPage('dashboard');
+                            }}
+                        >
+                            <span className="nav-icon">⌂</span>
+                            <span>Tableau de bord</span>
+                        </a>
+
+                        <a
+                            href="#"
+                            className={pageActive === 'membres' ? 'active' : ''}
+                            onClick={(e) => {
+                                e.preventDefault();
+                                afficherPage('membres');
+                            }}
+                        >
+                            <span className="nav-icon">♙</span>
+                            <span>Membres</span>
+                        </a>
+
+                        <a
+                            href="#"
+                            className={pageActive === 'cotisations' ? 'active' : ''}
+                            onClick={(e) => {
+                                e.preventDefault();
+                                afficherPage('cotisations');
+                            }}
+                        >
+                            <span className="nav-icon">₣</span>
+                            <span>Cotisations</span>
+                        </a>
+
+                        {estAdmin && (
+                            <a
+                                href="#"
+                                className={pageActive === 'pays' ? 'active' : ''}
+                                onClick={(e) => {
+                                    e.preventDefault();
+                                    afficherPage('pays');
+                                }}
+                            >
+                                <span className="nav-icon">◎</span>
+                                <span>Pays</span>
+                            </a>
+                        )}
+
+                        <a
+                            href="#"
+                            className={pageActive === 'rapports' ? 'active' : ''}
+                            onClick={(e) => {
+                                e.preventDefault();
+                                afficherPage('rapports');
+                            }}
+                        >
+                            <span className="nav-icon">▤</span>
+                            <span>Rapports</span>
+                        </a>
+
+                        {estAdmin && (
+                            <a
+                                href="#"
+                                className={
+                                    pageActive === 'utilisateurs' ? 'active' : ''
+                                }
+                                onClick={(e) => {
+                                    e.preventDefault();
+                                    afficherPage('utilisateurs');
+                                }}
+                            >
+                                <span className="nav-icon">♧</span>
+                                <span>Gestion des utilisateurs</span>
+                            </a>
+                        )}
+                    </nav>
+
+                    {/* PROFIL ET DÉCONNEXION */}
+                    <div className="sidebar-bottom">
+
+                        <div className="admin-profile">
+                            <div className="avatar">{initiales}</div>
+                            <div>
+                                <strong>{utilisateur.nom_complet}</strong>
+                                <span>
+                                    {estAdmin
+                                        ? 'Administrateur'
+                                        : 'Membre KÉWÉRÉ'}
+                                </span>
+                            </div>
+                        </div>
+
+                        <button
+                            type="button"
+                            className="logout-button"
+                            onClick={gererDeconnexion}
+                        >
+                            <span className="logout-icon">↪</span>
+                            Déconnexion
+                        </button>
+
+                    </div>
 
                 </div>
             </aside>
