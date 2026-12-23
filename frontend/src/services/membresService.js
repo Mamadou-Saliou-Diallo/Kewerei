@@ -1,24 +1,29 @@
+import { obtenirHeaders } from './authService';
 
 const API_URL = 'http://localhost:5000/api/membres';
 
 // Récupérer tous les membres
 export async function getMembres() {
-    const response = await fetch(API_URL);
+    const response = await fetch(API_URL, {
+        headers: obtenirHeaders()
+    });
+
+    const data = await response.json();
 
     if (!response.ok) {
-        throw new Error('Impossible de récupérer les membres.');
+        throw new Error(
+            data.message || 'Impossible de récupérer les membres.'
+        );
     }
 
-    return await response.json();
+    return data;
 }
 
 // Ajouter un membre
 export async function ajouterMembre(membre) {
     const response = await fetch(API_URL, {
         method: 'POST',
-        headers: {
-            'Content-Type': 'application/json'
-        },
+        headers: obtenirHeaders(),
         body: JSON.stringify({
             nom_complet: membre.nom_complet,
             telephone: membre.telephone,
@@ -30,7 +35,9 @@ export async function ajouterMembre(membre) {
     const data = await response.json();
 
     if (!response.ok) {
-        throw new Error(data.message || 'Impossible d’ajouter le membre.');
+        throw new Error(
+            data.message || 'Impossible d’ajouter le membre.'
+        );
     }
 
     return data;
@@ -40,9 +47,7 @@ export async function ajouterMembre(membre) {
 export async function modifierMembre(id, membre) {
     const response = await fetch(`${API_URL}/${id}`, {
         method: 'PUT',
-        headers: {
-            'Content-Type': 'application/json'
-        },
+        headers: obtenirHeaders(),
         body: JSON.stringify({
             nom_complet: membre.nom_complet,
             telephone: membre.telephone,
@@ -54,7 +59,9 @@ export async function modifierMembre(id, membre) {
     const data = await response.json();
 
     if (!response.ok) {
-        throw new Error(data.message || 'Impossible de modifier le membre.');
+        throw new Error(
+            data.message || 'Impossible de modifier le membre.'
+        );
     }
 
     return data;

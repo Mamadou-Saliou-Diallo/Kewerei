@@ -1,10 +1,18 @@
-
 const express = require('express');
 const router = express.Router();
 const pool = require('../config/db');
 
+const {
+    authentifier,
+    autoriserAdmin
+} = require('../middleware/auth');
+
+// =========================================================
 // GET : récupérer tous les paiements
-router.get('/', async (req, res) => {
+// ADMINISTRATEUR + MEMBRE CONNECTÉ
+// =========================================================
+
+router.get('/', authentifier, async (req, res) => {
     try {
         const result = await pool.query(`
             SELECT
@@ -20,15 +28,22 @@ router.get('/', async (req, res) => {
                 p.reference,
                 p.observation
             FROM public.paiements p
-            JOIN public.cotisations c ON c.id = p.cotisation_id
-            JOIN public.membres m ON m.id = c.membre_id
-            ORDER BY p.date_paiement DESC, p.id DESC
+            JOIN public.cotisations c
+                ON c.id = p.cotisation_id
+            JOIN public.membres m
+                ON m.id = c.membre_id
+            ORDER BY
+                p.date_paiement DESC,
+                p.id DESC
         `);
 
         res.json(result.rows);
 
     } catch (error) {
-        console.error('Erreur récupération paiements :', error.message);
+        console.error(
+            'Erreur récupération paiements :',
+            error.message
+        );
 
         res.status(500).json({
             message: 'Erreur lors de la récupération des paiements.'
@@ -36,8 +51,12 @@ router.get('/', async (req, res) => {
     }
 });
 
+// =========================================================
 // POST : enregistrer un paiement
-router.post('/', async (req, res) => {
+// ADMINISTRATEUR UNIQUEMENT
+// =========================================================
+
+router.post('/', authentifier, autoriserAdmin, async (req, res) => {
     const {
         cotisation_id,
         montant,
@@ -47,10 +66,10 @@ router.post('/', async (req, res) => {
         observation
     } = req.body;
 
-    // Vérification des données
     const montantNouveau = Number(montant);
     const cotisationId = Number(cotisation_id);
 
+    // Vérification des données
     if (
         !Number.isInteger(cotisationId) ||
         cotisationId <= 0 ||
@@ -62,9 +81,16 @@ router.post('/', async (req, res) => {
         });
     }
 
-    const modesAutorises = ['especes', 'wave', 'orange_money'];
+    const modesAutorises = [
+        'especes',
+        'wave',
+        'orange_money'
+    ];
 
-    if (mode_paiement && !modesAutorises.includes(mode_paiement)) {
+    if (
+        mode_paiement &&
+        !modesAutorises.includes(mode_paiement)
+    ) {
         return res.status(400).json({
             message: 'Mode de paiement invalide.'
         });
@@ -95,11 +121,14 @@ router.post('/', async (req, res) => {
 
         const cotisation = cotisationResult.rows[0];
 
-        const montantAttendu = Number(cotisation.montant_attendu);
+        const montantAttendu = Number(
+            cotisation.montant_attendu
+        );
 
         // 2. Calculer le montant déjà payé
         const paiementTotalResult = await client.query(`
-            SELECT COALESCE(SUM(montant), 0) AS montant_paye
+            SELECT
+                COALESCE(SUM(montant), 0) AS montant_paye
             FROM public.paiements
             WHERE cotisation_id = $1
         `, [cotisationId]);
@@ -108,7 +137,8 @@ router.post('/', async (req, res) => {
             paiementTotalResult.rows[0].montant_paye
         );
 
-        const resteAvantPaiement = montantAttendu - montantPaye;
+        const resteAvantPaiement =
+            montantAttendu - montantPaye;
 
         // 3. Vérifier que le paiement ne dépasse pas le reste
         if (montantNouveau > resteAvantPaiement) {
@@ -149,8 +179,11 @@ router.post('/', async (req, res) => {
         ]);
 
         // 5. Calculer le nouveau total
-        const nouveauTotal = montantPaye + montantNouveau;
-        const nouveauReste = montantAttendu - nouveauTotal;
+        const nouveauTotal =
+            montantPaye + montantNouveau;
+
+        const nouveauReste =
+            montantAttendu - nouveauTotal;
 
         let statut = 'non_paye';
 
@@ -184,7 +217,10 @@ router.post('/', async (req, res) => {
     } catch (error) {
         await client.query('ROLLBACK');
 
-        console.error('Erreur enregistrement paiement :', error.message);
+        console.error(
+            'Erreur enregistrement paiement :',
+            error.message
+        );
 
         res.status(500).json({
             message: 'Erreur lors de l’enregistrement du paiement.'

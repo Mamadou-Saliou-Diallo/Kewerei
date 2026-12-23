@@ -1,10 +1,18 @@
-
 const express = require('express');
 const router = express.Router();
 const pool = require('../config/db');
 
+const {
+    authentifier,
+    autoriserAdmin
+} = require('../middleware/auth');
+
+// =====================================================
 // GET : récupérer la liste des membres
-router.get('/', async (req, res) => {
+// ADMINISTRATEUR + MEMBRE : autorisés
+// =====================================================
+
+router.get('/', authentifier, async (req, res) => {
     try {
         const result = await pool.query(`
             SELECT
@@ -18,35 +26,55 @@ router.get('/', async (req, res) => {
                 m.date_adhesion,
                 m.statut
             FROM public.membres m
-            LEFT JOIN public.pays p ON m.pays_id = p.id
+            LEFT JOIN public.pays p
+                ON m.pays_id = p.id
             ORDER BY m.id ASC
         `);
 
         res.json(result.rows);
+
     } catch (error) {
-        console.error('Erreur récupération membres :', error.message);
+        console.error(
+            'Erreur récupération membres :',
+            error.message
+        );
+
         res.status(500).json({
             message: 'Erreur lors de la récupération des membres.'
         });
     }
 });
 
+// =====================================================
 // POST : ajouter un membre avec matricule automatique
-router.post('/', async (req, res) => {
-    const { nom_complet, telephone, adresse, pays_id } = req.body;
+// ADMINISTRATEUR UNIQUEMENT
+// =====================================================
 
-    if (typeof nom_complet !== 'string' || !nom_complet.trim()) {
+router.post('/', authentifier, autoriserAdmin, async (req, res) => {
+    const {
+        nom_complet,
+        telephone,
+        adresse,
+        pays_id
+    } = req.body;
+
+    if (
+        typeof nom_complet !== 'string' ||
+        !nom_complet.trim()
+    ) {
         return res.status(400).json({
             message: 'Le nom complet du membre est obligatoire.'
         });
     }
 
-    const client = await pool.connect();
+    let client;
 
     try {
+        client = await pool.connect();
+
         await client.query('BEGIN');
 
-        // Verrouiller la table pour éviter deux matricules identiques
+        // Verrouiller la table pour éviter les matricules identiques
         await client.query(`
             LOCK TABLE public.membres IN EXCLUSIVE MODE
         `);
@@ -62,9 +90,12 @@ router.post('/', async (req, res) => {
         `);
 
         const prochainNumero =
-            Number(dernierMatricule.rows[0].dernier_numero) + 1;
+            Number(
+                dernierMatricule.rows[0].dernier_numero
+            ) + 1;
 
-        const matricule = `KWR-${String(prochainNumero).padStart(3, '0')}`;
+        const matricule =
+            `KWR-${String(prochainNumero).padStart(3, '0')}`;
 
         // Enregistrer le nouveau membre
         const result = await client.query(`
@@ -95,23 +126,47 @@ router.post('/', async (req, res) => {
         });
 
     } catch (error) {
-        await client.query('ROLLBACK');
+        if (client) {
+            try {
+                await client.query('ROLLBACK');
+            } catch (rollbackError) {
+                console.error(
+                    'Erreur ROLLBACK :',
+                    rollbackError.message
+                );
+            }
+        }
 
-        console.error('Erreur ajout membre :', error.message);
+        console.error(
+            'Erreur ajout membre :',
+            error.message
+        );
 
         res.status(500).json({
             message: 'Erreur lors de l’ajout du membre.'
         });
 
     } finally {
-        client.release();
+        if (client) {
+            client.release();
+        }
     }
 });
 
+// =====================================================
 // PUT : modifier les informations d'un membre
-router.put('/:id', async (req, res) => {
+// ADMINISTRATEUR UNIQUEMENT
+// =====================================================
+
+router.put('/:id', authentifier, autoriserAdmin, async (req, res) => {
     const id = Number(req.params.id);
-    const { nom_complet, telephone, adresse, pays_id } = req.body;
+
+    const {
+        nom_complet,
+        telephone,
+        adresse,
+        pays_id
+    } = req.body;
 
     // Vérifier l'identifiant
     if (!Number.isInteger(id) || id <= 0) {
@@ -121,7 +176,10 @@ router.put('/:id', async (req, res) => {
     }
 
     // Vérifier le nom complet
-    if (typeof nom_complet !== 'string' || !nom_complet.trim()) {
+    if (
+        typeof nom_complet !== 'string' ||
+        !nom_complet.trim()
+    ) {
         return res.status(400).json({
             message: 'Le nom complet du membre est obligatoire.'
         });
@@ -158,7 +216,10 @@ router.put('/:id', async (req, res) => {
         });
 
     } catch (error) {
-        console.error('Erreur modification membre :', error.message);
+        console.error(
+            'Erreur modification membre :',
+            error.message
+        );
 
         res.status(500).json({
             message: 'Erreur lors de la modification du membre.'

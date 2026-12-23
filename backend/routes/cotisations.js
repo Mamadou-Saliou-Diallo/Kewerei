@@ -3,8 +3,18 @@ const express = require('express');
 const router = express.Router();
 const pool = require('../config/db');
 
+const {
+    authentifier,
+    autoriserAdmin
+} = require('../middleware/auth');
+
+
+// =========================================================
 // GET : récupérer toutes les cotisations
-router.get('/', async (req, res) => {
+// ADMINISTRATEUR + MEMBRE CONNECTÉ
+// =========================================================
+
+router.get('/', authentifier, async (req, res) => {
     try {
         const result = await pool.query(`
             SELECT
@@ -37,8 +47,12 @@ router.get('/', async (req, res) => {
 });
 
 
-// POST : créer une cotisation avec paiement initial éventuel
-router.post('/', async (req, res) => {
+// =========================================================
+// POST : créer une cotisation
+// ADMINISTRATEUR UNIQUEMENT
+// =========================================================
+
+router.post('/', authentifier, autoriserAdmin, async (req, res) => {
     const {
         membre_id,
         mois,
@@ -157,8 +171,12 @@ router.post('/', async (req, res) => {
 });
 
 
+// =========================================================
 // PUT : modifier une cotisation
-router.put('/:id', async (req, res) => {
+// ADMINISTRATEUR UNIQUEMENT
+// =========================================================
+
+router.put('/:id', authentifier, autoriserAdmin, async (req, res) => {
     const id = Number(req.params.id);
 
     const {
@@ -192,7 +210,6 @@ router.put('/:id', async (req, res) => {
 
         await client.query('BEGIN');
 
-        // Verrouiller la cotisation pendant la modification
         const cotisationResult = await client.query(`
             SELECT *
             FROM public.cotisations
@@ -210,7 +227,6 @@ router.put('/:id', async (req, res) => {
 
         const ancienneCotisation = cotisationResult.rows[0];
 
-        // Récupérer le nombre et le total des paiements
         const paiementResult = await client.query(`
             SELECT
                 COUNT(*) AS nombre_paiements,
@@ -227,9 +243,6 @@ router.put('/:id', async (req, res) => {
             paiementResult.rows[0].total_paye
         );
 
-        // Empêcher uniquement le changement de membre
-        // lorsque des paiements existent.
-        // Le mois et l'année restent modifiables.
         if (
             nombrePaiements > 0 &&
             membreId !== Number(ancienneCotisation.membre_id)
@@ -241,7 +254,6 @@ router.put('/:id', async (req, res) => {
             });
         }
 
-        // Le montant attendu ne peut pas être inférieur au total payé
         if (montantAttendu < totalPaye) {
             await client.query('ROLLBACK');
 
@@ -250,7 +262,6 @@ router.put('/:id', async (req, res) => {
             });
         }
 
-        // Calculer le reste et le nouveau statut
         const reste = montantAttendu - totalPaye;
 
         let statut = 'non_paye';
@@ -261,7 +272,6 @@ router.put('/:id', async (req, res) => {
             statut = 'partiel';
         }
 
-        // Mettre à jour la cotisation sans toucher aux paiements
         const resultat = await client.query(`
             UPDATE public.cotisations
             SET
@@ -317,8 +327,12 @@ router.put('/:id', async (req, res) => {
 });
 
 
-// DELETE : supprimer uniquement une cotisation sans paiement
-router.delete('/:id', async (req, res) => {
+// =========================================================
+// DELETE : supprimer une cotisation sans paiement
+// ADMINISTRATEUR UNIQUEMENT
+// =========================================================
+
+router.delete('/:id', authentifier, autoriserAdmin, async (req, res) => {
     const id = Number(req.params.id);
 
     if (!Number.isInteger(id) || id <= 0) {
@@ -349,7 +363,6 @@ router.delete('/:id', async (req, res) => {
             });
         }
 
-        // Vérifier l'existence de paiements
         const paiementResult = await client.query(`
             SELECT COUNT(*) AS nombre_paiements
             FROM public.paiements

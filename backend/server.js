@@ -1,4 +1,3 @@
-
 const express = require('express');
 const cors = require('cors');
 require('dotenv').config();
@@ -13,12 +12,14 @@ app.use(cors());
 app.use(express.json());
 
 // Importation des routes
+const authRoutes = require('./routes/auth');
 const membresRoutes = require('./routes/membres');
 const cotisationsRoutes = require('./routes/cotisations');
 const paiementsRoutes = require('./routes/paiements');
 const paysRoutes = require('./routes/pays');
 
 // Enregistrement des routes
+app.use('/api/auth', authRoutes);
 app.use('/api/membres', membresRoutes);
 app.use('/api/cotisations', cotisationsRoutes);
 app.use('/api/paiements', paiementsRoutes);

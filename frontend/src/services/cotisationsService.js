@@ -1,3 +1,4 @@
+import { obtenirHeaders } from './authService';
 
 const API_URL = 'http://localhost:5000/api/cotisations';
 
@@ -10,7 +11,9 @@ async function traiterReponse(response) {
     try {
         resultat = texte ? JSON.parse(texte) : {};
     } catch {
-        throw new Error('Le serveur a retourné une réponse invalide.');
+        throw new Error(
+            'Le serveur a retourné une réponse invalide.'
+        );
     }
 
     if (!response.ok) {
@@ -25,16 +28,25 @@ async function traiterReponse(response) {
 // Récupérer toutes les cotisations
 export async function getCotisations() {
     try {
-        const response = await fetch(API_URL);
+        const response = await fetch(API_URL, {
+            headers: obtenirHeaders()
+        });
+
         const donnees = await traiterReponse(response);
 
         if (!Array.isArray(donnees)) {
-            throw new Error('Le format des cotisations reçu est invalide.');
+            throw new Error(
+                'Le format des cotisations reçu est invalide.'
+            );
         }
 
         return donnees;
+
     } catch (error) {
-        console.error('Erreur récupération cotisations :', error);
+        console.error(
+            'Erreur récupération cotisations :',
+            error
+        );
         throw error;
     }
 }
@@ -44,15 +56,17 @@ export async function creerCotisation(donnees) {
     try {
         const response = await fetch(API_URL, {
             method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
+            headers: obtenirHeaders(),
             body: JSON.stringify(donnees)
         });
 
         return await traiterReponse(response);
+
     } catch (error) {
-        console.error('Erreur création cotisation :', error);
+        console.error(
+            'Erreur création cotisation :',
+            error
+        );
         throw error;
     }
 }
@@ -62,15 +76,17 @@ export async function modifierCotisation(id, donnees) {
     try {
         const response = await fetch(`${API_URL}/${id}`, {
             method: 'PUT',
-            headers: {
-                'Content-Type': 'application/json'
-            },
+            headers: obtenirHeaders(),
             body: JSON.stringify(donnees)
         });
 
         return await traiterReponse(response);
+
     } catch (error) {
-        console.error('Erreur modification cotisation :', error);
+        console.error(
+            'Erreur modification cotisation :',
+            error
+        );
         throw error;
     }
 }
@@ -79,12 +95,17 @@ export async function modifierCotisation(id, donnees) {
 export async function supprimerCotisation(id) {
     try {
         const response = await fetch(`${API_URL}/${id}`, {
-            method: 'DELETE'
+            method: 'DELETE',
+            headers: obtenirHeaders()
         });
 
         return await traiterReponse(response);
+
     } catch (error) {
-        console.error('Erreur suppression cotisation :', error);
+        console.error(
+            'Erreur suppression cotisation :',
+            error
+        );
         throw error;
     }
 }

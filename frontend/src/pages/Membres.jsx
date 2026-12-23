@@ -1,4 +1,4 @@
-
+import { obtenirUtilisateur } from '../services/authService';
 import { useEffect, useMemo, useState } from 'react';
 import {
     getMembres,
@@ -27,6 +27,8 @@ import {
 import './Membres.css';
 
 function Membres() {
+    const utilisateur = obtenirUtilisateur();
+    const estAdmin = utilisateur?.role === 'admin';
     const [membres, setMembres] = useState([]);
     const [pays, setPays] = useState([]);
 
@@ -352,6 +354,7 @@ function Membres() {
                         Exporter PDF
                     </button>
 
+                    {estAdmin && (
                     <button
                         type="button"
                         className="btn-ajouter-membre"
@@ -360,6 +363,7 @@ function Membres() {
                         <Plus size={18} />
                         Ajouter un membre
                     </button>
+                )}
 
                 </div>
             </div>
@@ -372,7 +376,7 @@ function Membres() {
                 <div className="membres-error">{erreur}</div>
             )}
 
-            {formulaireOuvert && (
+            {estAdmin && formulaireOuvert && (
                 <section className="membre-form-section">
 
                     <div className="membre-form-heading">
@@ -587,7 +591,7 @@ function Membres() {
                                 <th>Téléphone</th>
                                 <th>Pays</th>
                                 <th>Statut</th>
-                                <th>Actions</th>
+                                {estAdmin && <th>Actions</th>}
                             </tr>
                         </thead>
 
@@ -628,6 +632,8 @@ function Membres() {
                                         </td>
 
                                         <td>
+                                            {estAdmin && (
+                                        <td>
                                             <button
                                                 type="button"
                                                 className="btn-modifier-membre"
@@ -639,13 +645,14 @@ function Membres() {
                                                 <Pencil size={16} />
                                             </button>
                                         </td>
+                                    )}
+                                        </td>
 
                                     </tr>
                                 ))
                             ) : (
                                 <tr>
-                                    <td colSpan="6" className="aucun-resultat">
-                                        Aucun membre trouvé.
+                                    <td colSpan={estAdmin ? 6 : 5} className="aucun-resultat">
                                     </td>
                                 </tr>
                             )}

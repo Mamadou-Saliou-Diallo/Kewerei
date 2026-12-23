@@ -1,3 +1,4 @@
+import { obtenirHeaders } from './authService';
 
 const API_URL = 'http://localhost:5000/api/paiements';
 
@@ -25,7 +26,11 @@ async function traiterReponse(response) {
 // Récupérer tous les paiements
 export async function getPaiements() {
     try {
-        const response = await fetch(API_URL);
+        const response = await fetch(API_URL, {
+            method: 'GET',
+            headers: obtenirHeaders()
+        });
+
         const donnees = await traiterReponse(response);
 
         if (!Array.isArray(donnees)) {
@@ -36,7 +41,11 @@ export async function getPaiements() {
 
         return donnees;
     } catch (error) {
-        console.error('Erreur lors de la récupération des paiements :', error);
+        console.error(
+            'Erreur lors de la récupération des paiements :',
+            error
+        );
+
         throw error;
     }
 }

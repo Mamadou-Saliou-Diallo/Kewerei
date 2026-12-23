@@ -1,10 +1,15 @@
-
 const express = require('express');
 const router = express.Router();
 const pool = require('../config/db');
 
+const {
+    authentifier,
+    autoriserAdmin
+} = require('../middleware/auth');
+
 // GET : récupérer tous les pays
-router.get('/', async (req, res) => {
+// Administrateur et membre connecté
+router.get('/', authentifier, async (req, res) => {
     try {
         const result = await pool.query(
             'SELECT id, nom, created_at FROM public.pays ORDER BY nom ASC'
@@ -20,7 +25,8 @@ router.get('/', async (req, res) => {
 });
 
 // POST : ajouter un pays
-router.post('/', async (req, res) => {
+// Administrateur uniquement
+router.post('/', authentifier, autoriserAdmin, async (req, res) => {
     try {
         const nom = req.body.nom?.trim();
 
@@ -59,7 +65,8 @@ router.post('/', async (req, res) => {
 });
 
 // PUT : modifier un pays
-router.put('/:id', async (req, res) => {
+// Administrateur uniquement
+router.put('/:id', authentifier, autoriserAdmin, async (req, res) => {
     try {
         const { id } = req.params;
         const nom = req.body.nom?.trim();
@@ -105,7 +112,8 @@ router.put('/:id', async (req, res) => {
 });
 
 // DELETE : supprimer un pays
-router.delete('/:id', async (req, res) => {
+// Administrateur uniquement
+router.delete('/:id', authentifier, autoriserAdmin, async (req, res) => {
     try {
         const { id } = req.params;
 

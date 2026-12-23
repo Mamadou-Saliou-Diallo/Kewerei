@@ -1,4 +1,4 @@
-
+import { obtenirUtilisateur } from '../services/authService';
 import './Cotisations.css';
 import { useEffect, useMemo, useState } from 'react';
 
@@ -36,6 +36,8 @@ function creerFormulaireInitial() {
 }
 
 function Cotisations() {
+    const utilisateur = obtenirUtilisateur();
+    const estAdmin = utilisateur?.role === 'admin';
     const [cotisations, setCotisations] = useState([]);
     const [membres, setMembres] = useState([]);
 
@@ -414,10 +416,12 @@ function Cotisations() {
                         Actualiser
                     </button>
 
-                    <button onClick={ouvrirCreation}>
-                        <Plus size={18} />
-                        Nouvelle cotisation
-                    </button>
+                    {estAdmin && (
+                <button onClick={ouvrirCreation}>
+                    <Plus size={18} />
+                    Nouvelle cotisation
+                </button>
+            )}
                 </div>
             </div>
 
@@ -449,7 +453,7 @@ function Cotisations() {
             </section>
 
             {/* FORMULAIRE */}
-            {afficherFormulaire && (
+            {estAdmin && afficherFormulaire && (
                 <section className="cotisation-form-section">
                     <h3>
                         {cotisationEnEdition
@@ -678,7 +682,7 @@ function Cotisations() {
                                     <th>Payé</th>
                                     <th>Reste</th>
                                     <th>Statut</th>
-                                    <th>Actions</th>
+                                    {estAdmin && <th>Actions</th>}
                                 </tr>
                             </thead>
 
@@ -717,38 +721,40 @@ function Cotisations() {
                                             </td>
 
                                             <td>
-                                                <div className="cotisation-actions-table">
-                                                    <button
-                                                        type="button"
-                                                        className="cotisation-btn-modifier"
-                                                        title="Modifier"
-                                                        onClick={() => ouvrirModification(c)}
-                                                    >
-                                                        <Pencil size={16} />
-                                                    </button>
+                                                {estAdmin && (
+                                 <td>
+                                    <div className="cotisation-actions-table">
+                                        <button
+                                            type="button"
+                                            className="cotisation-btn-modifier"
+                                            title="Modifier"
+                                            onClick={() => ouvrirModification(c)}
+                                        >
+                                            <Pencil size={16} />
+                                        </button>
 
-                                                    <button
-                                                        type="button"
-                                                        className="cotisation-btn-supprimer"
-                                                        title={
-                                                            Number(c.montant_paye) > 0
-                                                                ? 'Suppression interdite : paiements existants'
-                                                                : 'Supprimer'
-                                                        }
-                                                        disabled={
-                                                            Number(c.montant_paye) > 0
-                                                        }
-                                                        onClick={() => supprimerUneCotisation(c)}
-                                                    >
-                                                        <Trash2 size={16} />
-                                                    </button>
-                                                </div>
+                                        <button
+                                            type="button"
+                                            className="cotisation-btn-supprimer"
+                                            title={
+                                                Number(c.montant_paye) > 0
+                                                    ? 'Suppression interdite : paiements existants'
+                                                    : 'Supprimer'
+                                            }
+                                            disabled={Number(c.montant_paye) > 0}
+                                            onClick={() => supprimerUneCotisation(c)}
+                                        >
+                                            <Trash2 size={16} />
+                                        </button>
+                                    </div>
+                                </td>
+                            )}
                                             </td>
                                         </tr>
                                     ))
                                 ) : (
                                     <tr>
-                                        <td colSpan="8">
+                                        <td colSpan={estAdmin ? 8 : 7}>
                                             Aucune cotisation trouvée.
                                         </td>
                                     </tr>
@@ -762,7 +768,7 @@ function Cotisations() {
             </div>
 
             {/* CONFIRMATION AVANT ENREGISTREMENT */}
-            {afficherConfirmation && (
+            {estAdmin && afficherConfirmation && (
                 <div
                     className="cotisation-confirmation-overlay"
                     role="presentation"

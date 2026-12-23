@@ -1,4 +1,12 @@
 
+/* =====================================================
+   CONFIGURATION GENERALE
+===================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
 .app-container {
   display: flex;
   min-height: 100vh;
@@ -6,7 +14,155 @@
   color: #1e293b;
 }
 
-/* BARRE LATERALE */
+/* =====================================================
+   ECRAN DE CONNEXION
+===================================================== */
+
+.login-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  background:
+    radial-gradient(circle at top right, #e4eddf, transparent 35%),
+    linear-gradient(135deg, #eef3ed, #f8faf7);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 42px;
+  background: white;
+  border: 1px solid #e5ece6;
+  border-radius: 20px;
+  box-shadow: 0 15px 50px rgba(18, 60, 46, 0.09);
+}
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  margin-bottom: 38px;
+}
+
+.login-brand .brand-icon {
+  width: 55px;
+  height: 55px;
+  font-size: 30px;
+}
+
+.login-brand h1 {
+  margin: 0;
+  color: #123c2e;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.login-brand span {
+  color: #829187;
+  font-size: 12px;
+}
+
+.login-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.login-heading h2 {
+  color: #183b2e;
+  font-size: 25px;
+  margin: 0 0 9px;
+}
+
+.login-heading p {
+  color: #849087;
+  font-size: 13px;
+  margin: 0;
+}
+
+.login-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 20px;
+}
+
+.login-field label {
+  color: #294b3a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.login-field input {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid #dfe8e1;
+  border-radius: 9px;
+  outline: none;
+  color: #243b30;
+  background: #fbfdfb;
+  font-size: 13px;
+  transition: 0.2s;
+}
+
+.login-field input:focus {
+  border-color: #28714d;
+  box-shadow: 0 0 0 3px rgba(40, 113, 77, 0.1);
+}
+
+.login-field input::placeholder {
+  color: #a5afa8;
+}
+
+.login-button {
+  width: 100%;
+  height: 49px;
+  margin-top: 7px;
+  border: none;
+  border-radius: 9px;
+  background: #123c2e;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.login-button:hover:not(:disabled) {
+  background: #205b41;
+}
+
+.login-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.login-error {
+  padding: 12px;
+  margin-bottom: 17px;
+  border: 1px solid #f1caca;
+  border-radius: 8px;
+  background: #fff3f3;
+  color: #b42318;
+  font-size: 12px;
+}
+
+.login-footer {
+  margin: 30px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid #edf1ed;
+  color: #9aa69e;
+  text-align: center;
+  font-size: 11px;
+}
+
+/* =====================================================
+   BARRE LATERALE
+===================================================== */
 
 .sidebar {
   width: 260px;
@@ -36,6 +192,7 @@
   place-items: center;
   font-size: 26px;
   font-weight: 800;
+  flex-shrink: 0;
 }
 
 .brand h2 {
@@ -72,11 +229,8 @@
   color: #d4e3da;
   border-radius: 9px;
   font-size: 14px;
-}
-
-.sidebar nav a svg,
-.sidebar-bottom > a svg {
-  width: 19px;
+  text-decoration: none;
+  cursor: pointer;
 }
 
 .sidebar nav a.active {
@@ -101,11 +255,17 @@
   border-top: 1px solid #426453;
   padding: 20px 5px 0;
   margin-top: 20px;
+  min-width: 0;
+}
+
+.admin-profile > div:last-child {
+  min-width: 0;
 }
 
 .admin-profile strong,
 .admin-profile span {
   display: block;
+  overflow-wrap: anywhere;
 }
 
 .admin-profile strong {
@@ -117,7 +277,28 @@
   font-size: 10px;
 }
 
-/* CONTENU PRINCIPAL */
+.logout-button {
+  width: 100%;
+  margin-top: 18px;
+  padding: 12px;
+  border: 1px solid #527362;
+  border-radius: 8px;
+  background: transparent;
+  color: #f1dba9;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.logout-button:hover {
+  background: #24513f;
+  border-color: #d9aa48;
+}
+
+/* =====================================================
+   CONTENU PRINCIPAL
+===================================================== */
 
 .main-content {
   flex: 1;
@@ -137,7 +318,6 @@
   font-weight: 700;
   margin: 0 0 6px;
   color: #183b2e;
-  letter-spacing: 0;
 }
 
 .topbar p {
@@ -151,14 +331,6 @@
   gap: 15px;
 }
 
-.icon-button {
-  background: white;
-  border: 1px solid #e5ebe7;
-  padding: 10px;
-  border-radius: 10px;
-  cursor: pointer;
-}
-
 .avatar {
   width: 38px;
   height: 38px;
@@ -169,9 +341,12 @@
   place-items: center;
   font-size: 12px;
   font-weight: 700;
+  flex-shrink: 0;
 }
 
-/* ACCUEIL */
+/* =====================================================
+   ACCUEIL
+===================================================== */
 
 .welcome {
   background: linear-gradient(110deg, #164a36, #246849);
@@ -214,9 +389,12 @@
   place-items: center;
   font-size: 45px;
   font-weight: 800;
+  flex-shrink: 0;
 }
 
-/* STATISTIQUES */
+/* =====================================================
+   STATISTIQUES
+===================================================== */
 
 .stats-grid {
   display: grid;
@@ -241,11 +419,6 @@
   font-size: 12px;
 }
 
-.stat-heading svg {
-  color: #28714d;
-  width: 21px;
-}
-
 .stat-card h2 {
   color: #173e2e;
   font-size: 25px;
@@ -258,7 +431,9 @@
   font-size: 11px;
 }
 
-/* PANNEAUX */
+/* =====================================================
+   PANNEAUX
+===================================================== */
 
 .content-grid {
   display: grid;
@@ -316,10 +491,6 @@
   background: #e8f1e9;
 }
 
-.action-button svg {
-  width: 18px;
-}
-
 footer {
   text-align: center;
   color: #9aa69e;
@@ -327,7 +498,9 @@ footer {
   margin-top: 35px;
 }
 
-/* ADAPTATION AUX ECRANS */
+/* =====================================================
+   ADAPTATION AUX ECRANS
+===================================================== */
 
 @media (max-width: 1100px) {
   .stats-grid {
@@ -343,10 +516,25 @@ footer {
   .sidebar {
     width: 100%;
     min-height: auto;
+    padding: 20px 15px;
+  }
+
+  .brand {
+    margin-bottom: 25px;
+  }
+
+  .sidebar nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .sidebar nav a {
+    padding: 10px;
+    font-size: 12px;
   }
 
   .sidebar-bottom {
-    display: none;
+    margin-top: 20px;
   }
 
   .main-content {
@@ -363,11 +551,23 @@ footer {
 }
 
 @media (max-width: 450px) {
+  .login-card {
+    padding: 28px 22px;
+  }
+
   .stats-grid {
     grid-template-columns: 1fr;
   }
 
   .topbar h1 {
     font-size: 22px;
+  }
+
+  .welcome {
+    padding: 22px;
+  }
+
+  .welcome h2 {
+    font-size: 19px;
   }
 }

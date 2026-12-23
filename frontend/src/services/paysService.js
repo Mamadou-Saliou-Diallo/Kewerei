@@ -1,9 +1,13 @@
+import { obtenirHeaders } from './authService';
 
 const API_URL = 'http://localhost:5000/api/pays';
 
 // Récupérer la liste des pays
 export const getPays = async () => {
-    const response = await fetch(API_URL);
+    const response = await fetch(API_URL, {
+        method: 'GET',
+        headers: obtenirHeaders()
+    });
 
     if (!response.ok) {
         throw new Error('Erreur lors de la récupération des pays.');
@@ -16,10 +20,8 @@ export const getPays = async () => {
 export const ajouterPays = async (nom) => {
     const response = await fetch(API_URL, {
         method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ nom }),
+        headers: obtenirHeaders(),
+        body: JSON.stringify({ nom })
     });
 
     const data = await response.json();
@@ -35,16 +37,16 @@ export const ajouterPays = async (nom) => {
 export const modifierPays = async (id, nom) => {
     const response = await fetch(`${API_URL}/${id}`, {
         method: 'PUT',
-        headers: {
-            'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ nom }),
+        headers: obtenirHeaders(),
+        body: JSON.stringify({ nom })
     });
 
     const data = await response.json();
 
     if (!response.ok) {
-        throw new Error(data.message || 'Erreur lors de la modification du pays.');
+        throw new Error(
+            data.message || 'Erreur lors de la modification du pays.'
+        );
     }
 
     return data;
@@ -54,12 +56,15 @@ export const modifierPays = async (id, nom) => {
 export const supprimerPays = async (id) => {
     const response = await fetch(`${API_URL}/${id}`, {
         method: 'DELETE',
+        headers: obtenirHeaders()
     });
 
     const data = await response.json();
 
     if (!response.ok) {
-        throw new Error(data.message || 'Erreur lors de la suppression du pays.');
+        throw new Error(
+            data.message || 'Erreur lors de la suppression du pays.'
+        );
     }
 
     return data;
