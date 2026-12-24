@@ -1,6 +1,7 @@
+
 import { obtenirHeaders } from './authService';
 
-const API_URL = 'http://localhost:5000/api/cotisations';
+const API_URL = 'https://kewereb.onrender.com/api/cotisations';
 
 // Traiter les réponses du serveur
 async function traiterReponse(response) {

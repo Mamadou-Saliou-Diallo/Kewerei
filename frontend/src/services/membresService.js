@@ -1,6 +1,7 @@
+
 import { obtenirHeaders } from './authService';
 
-const API_URL = 'http://localhost:5000/api/membres';
+const API_URL = 'https://kewereb.onrender.com/api/membres';
 
 // Récupérer tous les membres
 export async function getMembres() {

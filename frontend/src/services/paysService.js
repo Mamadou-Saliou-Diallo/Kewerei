@@ -1,6 +1,7 @@
+
 import { obtenirHeaders } from './authService';
 
-const API_URL = 'http://localhost:5000/api/pays';
+const API_URL = 'https://kewereb.onrender.com/api/pays';
 
 // Récupérer la liste des pays
 export const getPays = async () => {
